@@ -18,6 +18,7 @@ This cmsis-skills collection contains skills for AI agents that create, bring up
 | [`identify-cmsis-board-support`](skills/project/identify-cmsis-board-support/SKILL.md) | Identify a CMSIS BSP for a board or a DFP for its fitted device. | |
 | [`identify-zephyr-board`](skills/project/identify-zephyr-board/SKILL.md) | Resolve a physical board to its exact Zephyr board target and fitted MCU or SoC. | |
 | [`start-zephyr-project`](skills/project/start-zephyr-project/SKILL.md) | Create an initial west-integrated CMSIS solution and validated ignore rules for a Zephyr-supported board. | <ul><li>Output: solution-local `.gitignore` via `configure-cmsis-gitignore`</li></ul> |
+| [`uv2csolution-converter`](skills/project/uv2csolution-converter/SKILL.md) | Convert a µVision project or workspace to a CMSIS solution and validate the result. | <ul><li>Output: `*.csolution.yml` and `*.cproject.yml` files</li></ul> |
 
 ### SDS
 
