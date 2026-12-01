@@ -1,49 +1,24 @@
 ---
-name: toolchain-migrator
-description: Migrate Keil Studio and CMSIS solution projects from Arm Compiler 6 (armclang, armasm, armlink) to LLVM Clang, LLD, and Picolibc or LLVM Libc. Use for Toolchain Migrator requests, AC6-to-Clang migration planning or execution, CMSIS project migration discovery, recovery from migration visibility problems, and validation of startup, linker, map, RTOS, middleware, TrustZone, or runtime-contract equivalence.
+name: toolchain-migration
+description: Plan or perform an Arm Compiler 6 to LLVM Clang and LLD migration for a Cortex-M CMSIS solution in Keil Studio. Use for compiler, startup, scatter-file, linker, or C runtime conversion and for verifying the migrated image and runtime behavior.
 ---
 
-# Toolchain Migrator
+# Toolchain Migration
 
-Migrate CMSIS embedded projects conservatively. Treat a clean build as necessary but insufficient; require linker, startup, map, and symbol evidence before claiming runtime equivalence.
+## Prerequisites & Context
 
-## Load the contract
+Use a Cortex-M CMSIS solution in VS Code with CMSIS Solution, CMSIS Developer Assistant, the project packs, AC6 and LLVM Clang/LLD. Use Picolibc by default or LLVM libc when requested. Runtime proof requires a configured FVP or a board with CMSIS Debugger and a supported probe. Derive device, core and optional RTOS, TrustZone and multi-image checks from the project.
 
-Before inspecting a target project, read these bundled references to EOF in this order:
+## Workflow
 
-1. [Migration workflow and runtime contract](references/migration-workflow.md)
-2. [Discovery guard](references/discovery-guard.md)
-3. [CMSIS build validation](references/build-validation.md)
+Read the [migration workflow](references/migration-workflow.md) before starting. Use its discovery, confirmation and editing rules, then record the build, image and runtime results for the selected contexts. Follow applicable project instructions.
 
-Also obey applicable `AGENTS.md` files and repository instructions in the target workspace. If they conflict, follow the stricter safety or evidence requirement and report the conflict.
+## Expected Output
 
-## Select the C runtime
+Phase 1 returns a numbered subtask proposal. Execution produces the selected project changes and a workspace-root `MIGRATION_REPORT.md` with build, image and runtime evidence.
 
-Use Picolibc by default unless the user selects another runtime. When the user requests LLVM Clang + LLVM libc, include the required `solution.misc` options in the project's `*.csolution.yml` as described in [LLVM libc configuration](references/migration-workflow.md#llvm-libc-configuration). Propose this configuration in Phase 1 and apply it in Phase 2 when its subtask is selected.
+## Validation Resources
 
-## Run the workflow
-
-1. Establish the workspace root and perform read-only discovery. Inspect only the YAML allowlist in the contract plus relevant non-YAML source, startup, scatter, linker, map, and configuration files.
-2. Run Phase 1 only. Emit the exact sentinel-wrapped `Proposed subtasks` and `Execution confirmation` payload. Do not edit migration files.
-3. Stop and wait for an accepted explicit selection such as `execute 1, 2` or `execute all`. Treat `continue`, `go ahead`, `do it`, or the original migration request as insufficient authorization.
-4. In a later turn, run the Phase 2 preflight and execute only selected subtasks. Create all required backups before the first edit to any existing file.
-5. Validate through the resolved CMSIS-Toolbox `cbuild` executable only. Do not invoke CMake, Ninja, or generated build systems separately.
-6. Perform the post-link map, ELF, symbol, runtime, and AC6-baseline audits.
-7. Create or update `MIGRATION_REPORT.md`, including the exact completion evidence table.
-8. Begin the final response with one permitted `Status:` line and follow the required summary structure.
-
-## Preserve hard stops
-
-- Never combine initial Phase 1 discovery and Phase 2 edits in one turn.
-- Never optimize for build success over backup, startup-template, linker-template, provenance, or evidence-table rules.
-- Stop with `LINKER_TEMPLATE_CONTRACT_VIOLATION` when linker authority or template constraints cannot be satisfied.
-- Use `MIGRATION_INCOMPLETE` or `MIGRATION_BLOCKED` when runtime equivalence remains unproven.
-- Never call a migration complete because compilation or linking succeeded.
-- Preserve unrelated user changes and avoid destructive source rewrites.
-
-## Example invocations
-
-- `Use $toolchain-migrator to migrate this CMSIS project from Arm Compiler 6 to LLVM Clang.`
-- `Use $toolchain-migrator to run Phase 1 on this Keil Studio workspace.`
-- `Use $toolchain-migrator and execute 1, 3 from the previously proposed subtasks.`
-- `Use $toolchain-migrator to diagnose why migration discovery cannot see the csolution.`
+- [CMSIS Developer Assistant validation procedure](references/migration-workflow.md#validation)
+- [CMSIS-Toolbox linker inputs](https://github.com/Open-CMSIS-Pack/cmsis-toolbox/blob/main/docs/YML-Input-Format.md#linker) and [resolved build metadata](https://github.com/Open-CMSIS-Pack/cmsis-toolbox/blob/main/docs/YML-CBuild-Format.md#linker)
+- [Arm Toolchain for Embedded runtime and linker options](https://github.com/arm/arm-toolchain/tree/arm-software/arm-software/embedded)
