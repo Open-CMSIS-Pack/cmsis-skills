@@ -20,6 +20,17 @@ This cmsis-skills collection contains skills for AI agents that create, bring up
 | [`start-zephyr-project`](skills/project/start-zephyr-project/SKILL.md) | Create an initial west-integrated CMSIS solution and validated ignore rules for a Zephyr-supported board. | <ul><li>Output: solution-local `.gitignore` via `configure-cmsis-gitignore`</li></ul> |
 | [`toolchain-migration`](skills/project/toolchain-migration/SKILL.md) | Migrate a CMSIS solution from Arm Compiler 6 to LLVM Clang and verify the resulting image and runtime behavior. | <ul><li>Output: `MIGRATION_REPORT.md`</li></ul> |
 
+### SDS
+
+| Skill | Purpose | Artifacts |
+| --- | --- | --- |
+| [`add-sds-to-application`](skills/sds/add-sds-to-application/SKILL.md) | Integrate SDS recording or playback into an existing embedded application. | |
+| [`create-sds-recording`](skills/sds/create-sds-recording/SKILL.md) | Capture, import, or generate a validated SDS recording. | <ul><li>Output: synchronized `*.sds` files and their descriptions</li></ul> |
+| [`create-sds-yaml-files`](skills/sds/create-sds-yaml-files/SKILL.md) | Create and validate SDS metadata, data-tag, and configuration files. | <ul><li>Output: `*.sds.yml`, `*.sds-tag.yml`, or `*.sdsio.yml`</li></ul> |
+| [`diagnose-sds-workflow`](skills/sds/diagnose-sds-workflow/SKILL.md) | Diagnose SDS integration, transport, data, synchronization, and viewer problems. | |
+| [`inspect-sds-recording`](skills/sds/inspect-sds-recording/SKILL.md) | Interpret and correlate recorded SDS streams, tags, and classes. | |
+| [`use-sds-utilities`](skills/sds/use-sds-utilities/SKILL.md) | Run SDSIO Server, SDS-Check, or SDS-Convert safely. | |
+
 ### Bring-up
 
 | Skill | Purpose | Artifacts |
@@ -112,6 +123,7 @@ Skills are grouped by their primary purpose:
 | Directory | Purpose |
 | --- | --- |
 | `skills/project/` | Create, inspect, convert, or manage MCU projects. |
+| `skills/sds/` | Integrate SDS, create and inspect recordings, and operate SDS tooling. |
 | `skills/bring-up/` | Establish basic device and board operation, including an initial debug connection. |
 | `skills/debug/` | Configure and verify debug, trace, and runtime analysis. |
 | `skills/ethos-u/` | Evaluate quantized ML models across Arm Ethos-U configurations. |
