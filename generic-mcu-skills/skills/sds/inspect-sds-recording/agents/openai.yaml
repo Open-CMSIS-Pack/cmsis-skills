@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMSIS: Inspect SDS Recording"
+  short_description: "Interpret and correlate SDS stream recordings"
+  default_prompt: "Use $inspect-sds-recording to explain and inspect these SDS streams."

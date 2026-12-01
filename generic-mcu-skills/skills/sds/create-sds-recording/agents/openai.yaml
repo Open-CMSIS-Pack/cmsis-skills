@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMSIS: Create SDS Recording"
+  short_description: "Capture or generate a valid SDS recording"
+  default_prompt: "Use $create-sds-recording to capture or generate SDS data for my application."
