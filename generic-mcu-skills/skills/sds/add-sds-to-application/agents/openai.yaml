@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMSIS: Add SDS to Application"
+  short_description: "Integrate SDS streams into an MCU application"
+  default_prompt: "Use $add-sds-to-application to integrate SDS recording and playback into my application."

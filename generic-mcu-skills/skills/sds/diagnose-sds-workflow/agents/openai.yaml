@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMSIS: Diagnose SDS Workflow"
+  short_description: "Diagnose SDS integration and data problems"
+  default_prompt: "Use $diagnose-sds-workflow to find the cause of this SDS recording, playback, or viewer problem."

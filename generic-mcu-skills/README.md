@@ -11,12 +11,24 @@ This cmsis-skills collection contains skills for AI agents that create, bring up
 | Skill | Purpose | Artifacts |
 | --- | --- | --- |
 | [`add-cmsis-target`](skills/project/add-cmsis-target/SKILL.md) | Add a verified board or device target and offer compatible packaged board layers. | |
-| [`check-cmsis-environment`](skills/project/check-cmsis-environment/SKILL.md) | Verify CMSIS-Toolbox, CMake, Ninja, and available compiler toolchains. | |
+| [`check-cmsis-environment`](skills/project/check-cmsis-environment/SKILL.md) | Verify the exported CMSIS tools environment, CMSIS-Toolbox, CMake, Ninja, and available compiler toolchains. | |
 | [`check-zephyr-environment`](skills/project/check-zephyr-environment/SKILL.md) | Verify a Zephyr workspace, its Python virtual environment, and venv-local west installation. | |
+| [`configure-cmsis-gitignore`](skills/project/configure-cmsis-gitignore/SKILL.md) | Configure shared ignore policy during solution authoring or repository setup, using verified outputs and preserving project inputs and drop-ins. | <ul><li>Output: solution-local `.gitignore`</li></ul> |
 | [`identify-cmsis-board-layer`](skills/project/identify-cmsis-board-layer/SKILL.md) | Identify packaged board layers compatible with a CMSIS target and its connections. | |
 | [`identify-cmsis-board-support`](skills/project/identify-cmsis-board-support/SKILL.md) | Identify a CMSIS BSP for a board or a DFP for its fitted device. | |
 | [`identify-zephyr-board`](skills/project/identify-zephyr-board/SKILL.md) | Resolve a physical board to its exact Zephyr board target and fitted MCU or SoC. | |
-| [`start-zephyr-project`](skills/project/start-zephyr-project/SKILL.md) | Create an initial west-integrated CMSIS solution for a Zephyr-supported board. | |
+| [`start-zephyr-project`](skills/project/start-zephyr-project/SKILL.md) | Create an initial west-integrated CMSIS solution and validated ignore rules for a Zephyr-supported board. | <ul><li>Output: solution-local `.gitignore` via `configure-cmsis-gitignore`</li></ul> |
+
+### SDS
+
+| Skill | Purpose | Artifacts |
+| --- | --- | --- |
+| [`add-sds-to-application`](skills/sds/add-sds-to-application/SKILL.md) | Integrate SDS recording or playback into an existing embedded application. | |
+| [`create-sds-recording`](skills/sds/create-sds-recording/SKILL.md) | Capture, import, or generate a validated SDS recording. | <ul><li>Output: synchronized `*.sds` files and their descriptions</li></ul> |
+| [`create-sds-yaml-files`](skills/sds/create-sds-yaml-files/SKILL.md) | Create and validate SDS metadata, data-tag, and configuration files. | <ul><li>Output: `*.sds.yml`, `*.sds-tag.yml`, or `*.sdsio.yml`</li></ul> |
+| [`diagnose-sds-workflow`](skills/sds/diagnose-sds-workflow/SKILL.md) | Diagnose SDS integration, transport, data, synchronization, and viewer problems. | |
+| [`inspect-sds-recording`](skills/sds/inspect-sds-recording/SKILL.md) | Interpret and correlate recorded SDS streams, tags, and classes. | |
+| [`use-sds-utilities`](skills/sds/use-sds-utilities/SKILL.md) | Run SDSIO Server, SDS-Check, or SDS-Convert safely. | |
 
 ### Bring-up
 
@@ -29,6 +41,18 @@ This cmsis-skills collection contains skills for AI agents that create, bring up
 | [`debug-knowledge`](skills/bring-up/debug-knowledge/SKILL.md) | Build a documented, reviewable record of device debug behavior after access topology is known. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md`</li><li>Output: `.agent-artifacts/{pdsc-stem}.debug-knowledge.md`: verified reset, unlock, boot, flash, and low-power facts</li></ul> |
 | [`resolve-official-device-documentation`](skills/bring-up/resolve-official-device-documentation/SKILL.md) | Recover a traceable official vendor source for an unavailable device document. | |
 | [`trace-knowledge`](skills/bring-up/trace-knowledge/SKILL.md) | Build a documented, reviewable record of an SoC's CoreSight trace topology and operating requirements. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md` when trace evidence needs reusable access facts</li><li>Output: `.agent-artifacts/{pdsc-stem}.trace-knowledge.md`: verified trace paths, constraints, and readiness state</li></ul> |
+
+### Debug
+
+| Skill | Purpose | Artifacts |
+| --- | --- | --- |
+| [`prepare-cbuild-run-change`](skills/debug/prepare-cbuild-run-change/SKILL.md) | Scope and prepare a target-local debug or trace change in an existing `cbuild-run` file. | |
+| [`manage-debug-variables`](skills/debug/manage-debug-variables/SKILL.md) | Design documented runtime choices for PDSC `debugvars` or `cbuild-run` `debug-vars`. | |
+| [`validate-cbuild-run-yaml`](skills/debug/validate-cbuild-run-yaml/SKILL.md) | Validate YAML syntax and common debug-runtime structure in a `cbuild-run` file. | |
+| [`apply-confirmed-cbuild-run-proposal`](skills/debug/apply-confirmed-cbuild-run-proposal/SKILL.md) | Create and validate one conversation-scoped sibling `cbuild-run` candidate without modifying the original. | <ul><li>Output: sibling `{base}.proposed-{conversation-id}.cbuild-run.yml`, reused for later confirmed edits in that conversation</li></ul> |
+| [`generate-debug-description`](skills/debug/generate-debug-description/SKILL.md) | Propose verified non-sequence debug runtime definitions and apply confirmed changes only through destination-specific sibling candidates. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md`</li></ul> |
+| [`generate-debug-sequences`](skills/debug/generate-debug-sequences/SKILL.md) | Propose evidence-backed device-specific non-trace sequences and apply confirmed changes only through destination-specific sibling candidates. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md`</li><li>Input: `.agent-artifacts/{pdsc-stem}.debug-knowledge.md`</li><li>Output: `.agent-artifacts/{destination-stem}.debug-sequences.md`: private proposal record containing rendered XML or YAML, variables, evidence, and validation status</li></ul> |
+| [`generate-trace-sequences`](skills/debug/generate-trace-sequences/SKILL.md) | Propose modular, evidence-backed CoreSight trace sequences and apply confirmed changes only through destination-specific sibling candidates. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.trace-knowledge.md`</li><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md` when required by the trace record</li><li>Output: `.agent-artifacts/{destination-stem}.trace-sequences.md`: private proposal record containing rendered XML or YAML, variables, evidence, and validation status</li></ul> |
 
 ### Ethos-U
 
@@ -47,12 +71,8 @@ This cmsis-skills collection contains skills for AI agents that create, bring up
 | Skill | Purpose | Artifacts |
 | --- | --- | --- |
 | [`prepare-pdsc-sequence-change`](skills/pack/prepare-pdsc-sequence-change/SKILL.md) | Scope and prepare a debug or trace PDSC sequence change for domain assembly. | |
-| [`manage-pdsc-debugvars`](skills/pack/manage-pdsc-debugvars/SKILL.md) | Design and safely integrate documented PDSC `debugvars` runtime choices. | |
 | [`validate-pdsc-sequence-xml`](skills/pack/validate-pdsc-sequence-xml/SKILL.md) | Validate shared PDSC sequence XML and C-like block formatting. | |
-| [`apply-confirmed-pdsc-proposal`](skills/pack/apply-confirmed-pdsc-proposal/SKILL.md) | Apply and validate an explicitly confirmed PDSC sequence or `debugvars` proposal. | |
-| [`generate-debug-description`](skills/pack/generate-debug-description/SKILL.md) | Add or review verified non-sequence CMSIS-Pack Debug Description definitions in an existing DFP PDSC. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md`</li></ul> |
-| [`generate-debug-sequences`](skills/pack/generate-debug-sequences/SKILL.md) | Add evidence-backed device-specific non-trace debug sequences to an existing DFP PDSC. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md`</li><li>Input: `.agent-artifacts/{pdsc-stem}.debug-knowledge.md`</li><li>Output: `.agent-artifacts/{pdsc-stem}.debug-sequences.md`: private proposal record containing proposed sequences, debugvars, evidence, and validation status</li></ul> |
-| [`generate-trace-sequences`](skills/pack/generate-trace-sequences/SKILL.md) | Add modular, evidence-backed CoreSight trace sequences to an existing DFP PDSC. | <ul><li>Input: `.agent-artifacts/{pdsc-stem}.trace-knowledge.md`</li><li>Input: `.agent-artifacts/{pdsc-stem}.debug-access-knowledge.md` when required by the trace record</li><li>Output: `.agent-artifacts/{pdsc-stem}.trace-sequences.md`: private proposal record containing proposed sequences, debugvars, evidence, and validation status</li></ul> |
+| [`apply-confirmed-pdsc-proposal`](skills/pack/apply-confirmed-pdsc-proposal/SKILL.md) | Create and validate conversation-scoped sibling PDSC candidates without modifying the originals. | <ul><li>Output: sibling `{stem}.proposed-{conversation-id}.pdsc` and optional `.dbgconf` candidate, each reused for later confirmed edits in that conversation</li></ul> |
 
 ## CMSIS foundation
 
@@ -83,6 +103,8 @@ For example, a trace enablement workflow for a new device can consist of separat
 
 This separation makes failures easier to diagnose and enables subsequent skills to reuse verified outputs.
 
+Higher-level CMSIS project and solution authoring workflows should invoke [configure-cmsis-gitignore](skills/project/configure-cmsis-gitignore/SKILL.md) after creating a solution or introducing or changing disposable output paths during conversion, target integration, or layer integration. Pass the selected solution and verified configuration or available build metadata; accept a no-op when existing rules suffice. Keep ignore validation distinct from project validation. Read-only discovery and environment checks do not configure repository policy.
+
 ## Top-level directory structure
 
 ```text
@@ -100,6 +122,7 @@ Skills are grouped by their primary purpose:
 | Directory | Purpose |
 | --- | --- |
 | `skills/project/` | Create, inspect, convert, or manage MCU projects. |
+| `skills/sds/` | Integrate SDS, create and inspect recordings, and operate SDS tooling. |
 | `skills/bring-up/` | Establish basic device and board operation, including an initial debug connection. |
 | `skills/debug/` | Configure and verify debug, trace, and runtime analysis. |
 | `skills/ethos-u/` | Evaluate quantized ML models across Arm Ethos-U configurations. |

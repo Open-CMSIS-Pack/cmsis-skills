@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMSIS: Create SDS YAML Files"
+  short_description: "Create and validate SDS YAML descriptions"
+  default_prompt: "Use $create-sds-yaml-files to create the SDS metadata and configuration files for my streams."
