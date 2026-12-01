@@ -1,0 +1,4 @@
+interface:
+  display_name: "CMSIS: Use SDS Utilities"
+  short_description: "Run SDS server, conversion, and checks"
+  default_prompt: "Use $use-sds-utilities to process or validate my SDS data files."
