@@ -18,6 +18,7 @@ This cmsis-skills collection contains skills for AI agents that create, bring up
 | [`identify-cmsis-board-support`](skills/project/identify-cmsis-board-support/SKILL.md) | Identify a CMSIS BSP for a board or a DFP for its fitted device. | |
 | [`identify-zephyr-board`](skills/project/identify-zephyr-board/SKILL.md) | Resolve a physical board to its exact Zephyr board target and fitted MCU or SoC. | |
 | [`start-zephyr-project`](skills/project/start-zephyr-project/SKILL.md) | Create an initial west-integrated CMSIS solution and validated ignore rules for a Zephyr-supported board. | <ul><li>Output: solution-local `.gitignore` via `configure-cmsis-gitignore`</li></ul> |
+| [`toolchain-migration`](skills/project/toolchain-migration/SKILL.md) | Migrate a CMSIS solution from Arm Compiler 6 to LLVM Clang and verify the resulting image and runtime behavior. | <ul><li>Output: `MIGRATION_REPORT.md`</li></ul> |
 
 ### SDS
 
